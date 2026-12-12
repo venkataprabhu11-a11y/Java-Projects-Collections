@@ -19,15 +19,17 @@ pipeline {
         }
 
         // 2. Build Docker image
-        stage('Docker Build') {
-            steps {
-                echo 'Building Java WAR Docker image...'
+       stage('Docker Build') {
+    steps {
+        echo 'Building Docker image...'
 
-                sh """
-                    docker build -t ${IMAGE_NAME}:${BUILD_NUMBER} .
-                """
-            }
-        }
+        sh '''
+            docker build \
+                -t java-war-app:${BUILD_NUMBER} \
+                Projects/OrderBook/
+        '''
+    }
+}
 
         // 3. Deploy application
         stage('Deploy') {
